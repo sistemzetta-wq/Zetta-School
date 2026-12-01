@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZETTA SISTEM | Control y Seguridad Escolar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            zetta: {
+              bg: '#F8FAFC',
+              dark: '#0B1221',
+              blue: '#0088FF',
+              cyan: '#00C8FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Barra Superior de Navegación y Roles -->
+  <header class="bg-[#0B1221] text-white sticky top-0 z-50 shadow-md border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-black border border-cyan-400/40 flex items-center justify-center">
+          <span class="font-display font-black text-cyan-400 text-lg">Z</span>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm sm:text-base tracking-wide text-white">ZETTA <span class="text-cyan-400">SISTEM</span></h1>
+          <p class="text-[9px] text-slate-400 uppercase tracking-widest">Seguridad Escolar</p>
+        </div>
+      </div>
+
+      <!-- Selector de Vistas / Roles (Para probar fácilmente) -->
+      <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700/80">
+        <button onclick="switchView('porteria')" id="tab-porteria" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition">Portería</button>
+        <button onclick="switchView('direccion')" id="tab-direccion" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Dirección</button>
+        <button onclick="switchView('representante')" id="tab-representante" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Representante</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal Dinámico -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+
+    <!-- VISTA 1: PORTERÍA Y CONTROL DE ACCESO -->
+    <section id="view-porteria" class="space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0B1221]">Control de Acceso en Portería</h2>
+            <p class="text-slate-500 text-sm">Escanea el código QR o busca al estudiante para registrar entrada o salida.</p>
+          </div>
+          <div class="w-full md:w-auto flex items-center gap-2">
+            <input type="text" id="search-student" oninput="filterStudents()" placeholder="Buscar por nombre o cédula..." class="w-full md:w-72 px-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyan-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Lista rápida de estudiantes para simular escaneo -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="porteria-students-grid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: PANEL DE DIRECCIÓN / ADMIN -->
+    <section id="view-direccion" class="space-y-6 hidden">
+      <!-- Tarjetas de Resumen -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-400 uppercase">Total Estudiantes</p>
+          <h3 id="stat-total" class="text-3xl font-display font-bold text-[#0B1221] mt-1">0</h3>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-emerald-600 uppercase">En el Plantel Hoy</p>
+          <h3 id="stat-inside" class="text-3xl font-display font-bold text-emerald-600 mt-1">0</h3>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-amber-600 uppercase">Retirados / Fuera</p>
+          <h3 id="stat-outside" class="text-3xl font-display font-bold text-amber-600 mt-1">0</h3>
+        </div>
+      </div>
+
+      <!-- Gestión de Estudiantes -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-display text-lg font-bold text-[#0B1221]">Directorio de Estudiantes y Profesores</h3>
+          <button onclick="openAddStudentModal()" class="px-4 py-2 rounded-xl bg-[#0B1221] text-cyan-400 text-xs font-bold hover:bg-slate-900 transition">+ Nuevo Estudiante</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-400 text-xs uppercase">
+                <th class="py-3 px-4">Estudiante</th>
+                <th class="py-3 px-4">Grado</th>
+                <th class="py-3 px-4">Profesor Guía</th>
+                <th class="py-3 px-4">Estado Actual</th>
+                <th class="py-3 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-students-table">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: REPRESENTANTE -->
+    <section id="view-representante" class="space-y-6 hidden">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-xl mx-auto shadow-sm border border-slate-200 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center mx-auto mb-4 text-cyan-600">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-[#0B1221]">Portal del Representante</h2>
+        <p class="text-slate-500 text-sm mb-6">Consulta el estado en tiempo real de tu representado y contacta al docente guía.</p>
+
+        <div class="text-left space-y-4" id="rep-student-card">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DETALLE / FICHA DE ESTUDIANTE EN PORTERÍA -->
+  <div id="student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]" id="modal-content-area">
+      <!-- Contenido dinámico al hacer clic en un alumno -->
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR / EDITAR ESTUDIANTE -->
+  <div id="add-student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <h3 class="font-display font-bold text-lg text-[#0B1221]">Registrar Nuevo Estudiante</h3>
+        <button onclick="closeAddStudentModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleSaveStudent(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Nombre Completo</label>
+          <input type="text" id="new-name" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Grado y Sección</label>
+          <input type="text" id="new-grade" required placeholder="Ej: 3er Año A" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">URL de Foto (o dejar por defecto)</label>
+          <input type="text" id="new-photo" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Profesor Guía</label>
+            <input type="text" id="new-teacher" required placeholder="Prof. Carlos" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Teléfono Profesor</label>
+            <input type="text" id="new-teacher-phone" required placeholder="58412..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Nombre Representante y Teléfono WhatsApp</label>
+          <input type="text" id="new-rep" required placeholder="María Pérez (58422...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0B1221] text-cyan-400 font-bold mt-4 hover:bg-slate-900 transition">Guardar Estudiante</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zetta_school_security_v1';
+
+    const DEFAULT_STUDENTS = [
+      {
+        id: 'EST-001',
+        name: 'Alejandro Silva',
+        grade: '4to Año B',
+        photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400',
+        status: 'inside', // inside, outside
+        lastTime: '07:15 AM',
+        teacher: 'Prof. Miguel Gómez',
+        teacherPhone: '584126543210',
+        representative: 'Carmen Silva (584226321454)',
+        authorized: ['Carlos Silva (Padre)', 'Elena Silva (Abuela)']
+      },
+      {
+        id: 'EST-002',
+        name: 'Valeria Mendoza',
+        grade: '1er Año A',
+        photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400',
+        status: 'outside',
+        lastTime: '01:30 PM (Salida)',
+        teacher: 'Profa. Sofía Rojas',
+        teacherPhone: '584149876543',
+        representative: 'Roberto Mendoza (584141122334)',
+        authorized: ['Lucía Mendoza (Tía)']
+      },
+      {
+        id: 'EST-003',
+        name: 'Gabriel Torres',
+        grade: '5to Año A',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
+        status: 'inside',
+        lastTime: '07:02 AM',
+        teacher: 'Prof. Miguel Gómez',
+        teacherPhone: '584126543210',
+        representative: 'Ana Torres (584123334455)',
+        authorized: ['Pedro Torres (Tío)']
+      }
+    ];
+
+    let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_STUDENTS;
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      renderAll();
+    }
+
+    function switchView(view) {
+      document.getElementById('view-porteria').classList.add('hidden');
+      document.getElementById('view-direccion').classList.add('hidden');
+      document.getElementById('view-representante').classList.add('hidden');
+
+      document.getElementById('tab-porteria').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('tab-direccion').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('tab-representante').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      document.getElementById(`tab-${view}`).className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition';
+    }
+
+    function renderAll() {
+      renderPorteria();
+      renderDireccion();
+      renderRepresentante();
+      lucide.createIcons();
+    }
+
+    function renderPorteria(filter = '') {
+      const grid = document.getElementById('porteria-students-grid');
+      const filtered = students.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.grade.toLowerCase().includes(filter.toLowerCase()));
+
+      grid.innerHTML = filtered.map(s => `
+        <div onclick="openStudentModal('${s.id}')" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-4 hover:border-cyan-400 cursor-pointer transition">
+          <img src="${s.photo}" class="w-16 h-16 rounded-xl object-cover border border-slate-300" />
+          <div class="flex-1 min-w-0">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} mb-1">
+              ${s.status === 'inside' ? '🟢 En el Plantel' : '🟠 Fuera / Retirado'}
+            </span>
+            <h4 class="font-display font-bold text-sm text-slate-900 truncate">${s.name}</h4>
+            <p class="text-xs text-slate-500">${s.grade}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterStudents() {
+      const query = document.getElementById('search-student').value;
+      renderPorteria(query);
+    }
+
+    function renderDireccion() {
+      const total = students.length;
+      const inside = students.filter(s => s.status === 'inside').length;
+      const outside = total - inside;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-inside').textContent = inside;
+      document.getElementById('stat-outside').textContent = outside;
+
+      const tbody = document.getElementById('admin-students-table');
+      tbody.innerHTML = students.map(s => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="py-3 px-4 flex items-center gap-3">
+            <img src="${s.photo}" class="w-10 h-10 rounded-lg object-cover" />
+            <div>
+              <p class="font-bold text-slate-900">${s.name}</p>
+              <span class="text-[10px] text-slate-400">ID: ${s.id}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${s.grade}</td>
+          <td class="py-3 px-4">
+            <p class="text-slate-800 font-medium">${s.teacher}</p>
+            <a href="https://wa.me/${s.teacherPhone}" target="_blank" class="text-[11px] text-cyan-600 hover:underline">📞 WhatsApp Docente</a>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${s.status === 'inside' ? 'En el Plantel' : 'Fuera'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRepresentante() {
+      const container = document.getElementById('rep-student-card');
+      const s = students[0]; // Mostramos el primero de ejemplo
+
+      container.innerHTML = `
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4">
+          <img src="${s.photo}" class="w-16 h-16 rounded-xl object-cover" />
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900">${s.name}</h4>
+            <p class="text-xs text-slate-500">${s.grade}</p>
+            <p class="text-xs font-bold text-emerald-600 mt-1">Estado: ${s.status === 'inside' ? 'En el colegio (Ingresó a las ' + s.lastTime + ')' : 'Fuera del colegio'}</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cyan-50/50 border border-cyan-100 space-y-2 text-xs">
+          <p class="font-bold text-cyan-900">Profesor Guía Asignado:</p>
+          <p class="text-slate-700">${s.teacher}</p>
+          <a href="https://wa.me/${s.teacherPhone}?text=Hola%20profesor,%20le%20escribo%20sobre%20mi%20representado%20${s.name}" target="_blank" class="inline-block mt-2 px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Chatear con el profesor por WhatsApp</a>
+        </div>
+      `;
+    }
+
+    function openStudentModal(id) {
+      const s = students.find(item => item.id === id);
+      if (!s) return;
+
+      const modal = document.getElementById('student-modal');
+      const content = document.getElementById('modal-content-area');
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+          <h3 class="font-display font-bold text-lg text-[#0B1221]">Ficha de Control Escolar</h3>
+          <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="text-center mb-5">
+          <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-cyan-400 shadow-md mb-3" />
+          <h4 class="font-display font-bold text-xl text-slate-900">${s.name}</h4>
+          <p class="text-xs text-slate-500">${s.grade} • ID: ${s.id}</p>
+          <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+            ${s.status === 'inside' ? '🟢 Actualmente en el Plantel' : '🟠 Fuera del Plantel'}
+          </span>
+        </div>
+
+        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs mb-5">
+          <p class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Personas Autorizadas para Retirar:</p>
+          <ul class="list-disc list-inside text-slate-600 space-y-1">
+            ${s.authorized.map(auth => `<li>${auth}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="updateStatus('${s.id}', '${s.status === 'inside' ? 'outside' : 'inside'}')" class="flex-1 py-3 rounded-xl ${s.status === 'inside' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-bold text-xs">
+            ${s.status === 'inside' ? 'Registrar SALIDA' : 'Registrar ENTRADA'}
+          </button>
+          <a href="https://wa.me/${s.teacherPhone}?text=Hola,%20notificación%20sobre%20el%20estudiante%20${s.name}" target="_blank" class="px-4 py-3 rounded-xl bg-slate-900 text-cyan-400 font-bold text-xs flex items-center gap-1.5">
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeStudentModal() {
+      document.getElementById('student-modal').classList.add('hidden');
+      document.getElementById('student-modal').classList.remove('flex');
+    }
+
+    function updateStatus(id, newStatus) {
+      students = students.map(s => {
+        if (s.id === id) {
+          const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          return { ...s, status: newStatus, lastTime: now };
+        }
+        return s;
+      });
+      saveData();
+      closeStudentModal();
+    }
+
+    function openAddStudentModal() {
+      document.getElementById('add-student-modal').classList.remove('hidden');
+      document.getElementById('add-student-modal').classList.add('flex');
+    }
+
+    function closeAddStudentModal() {
+      document.getElementById('add-student-modal').classList.add('hidden');
+      document.getElementById('add-student-modal').classList.remove('flex');
+    }
+
+    function handleSaveStudent(e) {
+      e.preventDefault();
+      const newS = {
+        id: 'EST-00' + (students.length + 1),
+        name: document.getElementById('new-name').value,
+        grade: document.getElementById('new-grade').value,
+        photo: document.getElementById('new-photo').value || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
+        status: 'inside',
+        lastTime: 'Recién registrado',
+        teacher: document.getElementById('new-teacher').value,
+        teacherPhone: document.getElementById('new-teacher-phone').value,
+        representative: document.getElementById('new-rep').value,
+        authorized: ['Representante Legal']
+      };
+
+      students.push(newS);
+      saveData();
+      closeAddStudentModal();
+      e.target.reset();
+    }
+
+    function deleteStudent(id) {
+      students = students.filter(s => s.id !== id);
+      saveData();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
