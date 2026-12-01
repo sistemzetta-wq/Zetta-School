@@ -51,86 +51,91 @@
     </div>
   </div>
 
-  <!-- Barra Superior de Navegación y Roles -->
-  <header class="bg-[#0B1221] text-white sticky top-0 z-50 shadow-md border-b border-cyan-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-black border border-cyan-400/40 flex items-center justify-center">
-          <span class="font-display font-black text-cyan-400 text-lg">Z</span>
+  <!-- Barra Superior -->
+  <header class="bg-[#0B1221] text-white sticky top-0 z-40 shadow-md border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-black border border-cyan-400/40 flex items-center justify-center">
+          <span class="font-display font-black text-cyan-400 text-base">Z</span>
         </div>
         <div>
-          <h1 class="font-display font-bold text-sm sm:text-base tracking-wide text-white">ZETTA <span class="text-cyan-400">SCHOOL</span></h1>
-          <p class="text-[9px] text-slate-400 uppercase tracking-widest">Seguridad Escolar</p>
+          <h1 class="font-display font-bold text-sm tracking-wide text-white">ZETTA <span class="text-cyan-400">SCHOOL</span></h1>
+          <p class="text-[8px] text-slate-400 uppercase tracking-widest">Seguridad Escolar</p>
         </div>
       </div>
 
-      <!-- Selector de Vistas / Roles -->
-      <div class="flex items-center gap-2">
-        <div class="hidden sm:flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700/80">
-          <button onclick="switchView('porteria')" id="tab-porteria" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition">Portería</button>
-          <button onclick="switchView('direccion')" id="tab-direccion" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Dirección</button>
-          <button onclick="switchView('representante')" id="tab-representante" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Representante</button>
+      <!-- Navegación Roles -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button onclick="switchView('porteria')" id="tab-porteria" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition">Portería</button>
+          <button onclick="switchView('direccion')" id="tab-direccion" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Dirección</button>
+          <button onclick="switchView('representante')" id="tab-representante" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Portal</button>
         </div>
-        <button onclick="lockApp()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold hover:bg-rose-500/30 transition flex items-center gap-1">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i> <span>Bloquear</span>
+        <button onclick="lockApp()" class="p-2 rounded-xl bg-rose-500/25 border border-rose-500/30 text-rose-400 hover:bg-rose-500/30 transition" title="Bloquear App">
+          <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Contenedor Principal Dinámico -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-4">
 
-    <!-- VISTA 1: PORTERÍA Y CONTROL DE ACCESO -->
-    <section id="view-porteria" class="space-y-6">
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+    <!-- VISTA 1: PORTERÍA -->
+    <section id="view-porteria" class="space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col gap-3 mb-4">
           <div>
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0B1221]">Control de Acceso en Portería</h2>
-            <p class="text-slate-500 text-sm">Registra la entrada/salida y avisa a la mamá. Haz clic en un alumno para abrir su ficha completa.</p>
+            <h2 class="font-display text-lg sm:text-2xl font-bold text-[#0B1221]">Control de Acceso en Portería</h2>
+            <p class="text-slate-500 text-xs sm:text-sm">Escribe los **4 dígitos del estudiante** o su nombre para registrar entrada/salida.</p>
           </div>
-          <div class="w-full md:w-auto">
-            <input type="text" id="search-student" oninput="filterStudents()" placeholder="Buscar estudiante..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyan-500 outline-none" />
+          
+          <!-- Buscador por Código de 4 dígitos o Nombre -->
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+              <i data-lucide="key-round" class="w-4 h-4 text-cyan-500"></i>
+            </span>
+            <input type="text" id="search-student" oninput="filterStudents()" placeholder="Ej: 5041 (o escribe el nombre)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-sm focus:border-cyan-500 outline-none font-semibold tracking-wide" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="porteria-students-grid"></div>
+        <!-- Cuadrícula de Estudiantes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="porteria-students-grid"></div>
       </div>
     </section>
 
-    <!-- VISTA 2: PANEL DE DIRECCIÓN / ADMIN -->
-    <section id="view-direccion" class="space-y-6 hidden">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-slate-400 uppercase">Total Estudiantes</p>
-          <h3 id="stat-total" class="text-3xl font-display font-bold text-[#0B1221] mt-1">0</h3>
+    <!-- VISTA 2: DIRECCIÓN -->
+    <section id="view-direccion" class="space-y-4 hidden">
+      <div class="grid grid-cols-3 gap-2 sm:gap-4">
+        <div class="bg-white p-3 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase">Total</p>
+          <h3 id="stat-total" class="text-2xl sm:text-3xl font-display font-bold text-[#0B1221] mt-1">0</h3>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-emerald-600 uppercase">En el Plantel Hoy</p>
-          <h3 id="stat-inside" class="text-3xl font-display font-bold text-emerald-600 mt-1">0</h3>
+        <div class="bg-white p-3 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-emerald-600 uppercase">En Plantel</p>
+          <h3 id="stat-inside" class="text-2xl sm:text-3xl font-display font-bold text-emerald-600 mt-1">0</h3>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-amber-600 uppercase">Retirados / Fuera</p>
-          <h3 id="stat-outside" class="text-3xl font-display font-bold text-amber-600 mt-1">0</h3>
+        <div class="bg-white p-3 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-amber-600 uppercase">Fuera</p>
+          <h3 id="stat-outside" class="text-2xl sm:text-3xl font-display font-bold text-amber-600 mt-1">0</h3>
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="font-display text-lg font-bold text-[#0B1221]">Directorio y Base de Datos</h3>
-          <button onclick="openAddStudentModal()" class="px-4 py-2 rounded-xl bg-[#0B1221] text-cyan-400 text-xs font-bold hover:bg-slate-900 transition">+ Registrar Estudiante</button>
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-base sm:text-lg font-bold text-[#0B1221]">Base de Datos del Colegio</h3>
+          <button onclick="openAddStudentModal()" class="px-3 py-2 rounded-xl bg-[#0B1221] text-cyan-400 text-xs font-bold hover:bg-slate-900 transition">+ Registrar Estudiante</button>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-400 text-xs uppercase">
-                <th class="py-3 px-4">Estudiante</th>
-                <th class="py-3 px-4">Grado</th>
-                <th class="py-3 px-4">Mamá / WhatsApp</th>
-                <th class="py-3 px-4">Profesora / WhatsApp</th>
-                <th class="py-3 px-4">Estado</th>
-                <th class="py-3 px-4 text-right">Acciones</th>
+              <tr class="border-b border-slate-200 text-slate-400 text-[10px] sm:text-xs uppercase">
+                <th class="py-2.5 px-3">Código PIN / Estudiante</th>
+                <th class="py-2.5 px-3">Grado</th>
+                <th class="py-2.5 px-3">Mamá / WhatsApp</th>
+                <th class="py-2.5 px-3">Estado</th>
+                <th class="py-2.5 px-3 text-right">Acciones</th>
               </tr>
             </thead>
             <tbody id="admin-students-table"></tbody>
@@ -140,75 +145,81 @@
     </section>
 
     <!-- VISTA 3: REPRESENTANTE -->
-    <section id="view-representante" class="space-y-6 hidden">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-xl mx-auto shadow-sm border border-slate-200 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center mx-auto mb-4 text-cyan-600">
+    <section id="view-representante" class="space-y-4 hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 max-w-xl mx-auto shadow-sm border border-slate-200 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center mx-auto mb-3 text-cyan-600">
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
-        <h2 class="font-display text-2xl font-bold text-[#0B1221]">Portal del Representante</h2>
-        <p class="text-slate-500 text-sm mb-6">Vista del estado escolar de tu representado.</p>
-        <div class="text-left space-y-4" id="rep-student-card"></div>
+        <h2 class="font-display text-xl font-bold text-[#0B1221]">Portal del Representante</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mb-4">Estado en vivo de tu representado.</p>
+        <div class="text-left space-y-3" id="rep-student-card"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL FICHA DETALLADA EN PORTERÍA CON WHATSAPP DE REPRESENTANTE Y PROFESORA -->
-  <div id="student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]" id="modal-content-area"></div>
+  <!-- MODAL FICHA DETALLADA -->
+  <div id="student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl overflow-y-auto max-h-[90vh]" id="modal-content-area"></div>
   </div>
 
-  <!-- MODAL AGREGAR NUEVO ESTUDIANTE -->
-  <div id="add-student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-        <h3 class="font-display font-bold text-lg text-[#0B1221]">Registrar Estudiante, Mamá y Profesora</h3>
+  <!-- MODAL AGREGAR ESTUDIANTE -->
+  <div id="add-student-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+        <h3 class="font-display font-bold text-base text-[#0B1221]">Registrar con Código PIN</h3>
         <button onclick="closeAddStudentModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleSaveStudent(event)" class="space-y-3 text-sm">
+      <form onsubmit="handleSaveStudent(event)" class="space-y-3 text-xs sm:text-sm">
         <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Nombre Completo del Estudiante</label>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nombre Completo del Estudiante</label>
           <input type="text" id="new-name" required placeholder="Ej: Sofía Valentina" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
         </div>
+
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Grado y Sección</label>
-            <input type="text" id="new-grade" required placeholder="Ej: 2do Grado B" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Código PIN (4 dígitos)</label>
+            <input type="text" id="new-code" maxlength="4" required placeholder="Ej: 4582" class="w-full px-3 py-2 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-900 font-bold tracking-widest text-center outline-none focus:border-cyan-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Foto del Estudiante</label>
-            <input type="file" id="new-photo-file" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 cursor-pointer" />
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Grado y Sección</label>
+            <input type="text" id="new-grade" required placeholder="Ej: 2do Grado B" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 outline-none focus:border-cyan-500" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Foto del Estudiante</label>
+          <input type="file" id="new-photo-file" accept="image/*" required class="w-full text-[10px] text-slate-500 file:py-2 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-cyan-50 file:text-cyan-700 cursor-pointer" />
         </div>
 
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
           <p class="text-xs font-bold text-slate-700">Datos de la Mamá / Representante</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input type="text" id="new-mom-name" required placeholder="Nombre de la Mamá" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
-            <input type="text" id="new-mom-phone" required placeholder="WhatsApp (Ej: 584226321454)" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
+            <input type="text" id="new-mom-name" required placeholder="Nombre de Mamá" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
+            <input type="text" id="new-mom-phone" required placeholder="WhatsApp (Ej: 58422...)" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
           </div>
         </div>
 
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
           <p class="text-xs font-bold text-slate-700">Datos de la Profesora Guía</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input type="text" id="new-teacher-name" required placeholder="Nombre de la Profesora" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
-            <input type="text" id="new-teacher-phone" required placeholder="WhatsApp (Ej: 584120000000)" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
+            <input type="text" id="new-teacher-name" required placeholder="Nombre Profa." class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
+            <input type="text" id="new-teacher-phone" required placeholder="WhatsApp (Ej: 58412...)" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs outline-none focus:border-cyan-500" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#0B1221] text-cyan-400 font-bold mt-4 hover:bg-slate-900 transition">Guardar Registro Completo</button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0B1221] text-cyan-400 font-bold mt-2 hover:bg-slate-900 transition">Guardar Estudiante</button>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'zetta_school_security_v6';
+    const STORAGE_KEY = 'zetta_school_security_v8';
     const CORRECT_PIN = '234566';
 
     const DEFAULT_STUDENTS = [
       {
-        id: 'EST-001',
+        code: '1024',
         name: 'Alejandro Silva',
         grade: '4to Año B',
         photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400',
@@ -220,7 +231,7 @@
         teacherPhone: '584126543210'
       },
       {
-        id: 'EST-002',
+        code: '2055',
         name: 'Valeria Mendoza',
         grade: '1er Año A',
         photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400',
@@ -239,7 +250,6 @@
       e.preventDefault();
       const enteredPin = document.getElementById('pin-input').value;
       const errorText = document.getElementById('pin-error');
-
       if (enteredPin === CORRECT_PIN) {
         document.getElementById('lock-screen').classList.add('hidden');
         document.getElementById('pin-input').value = '';
@@ -264,12 +274,12 @@
       document.getElementById('view-direccion').classList.add('hidden');
       document.getElementById('view-representante').classList.add('hidden');
 
-      document.getElementById('tab-porteria').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
-      document.getElementById('tab-direccion').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
-      document.getElementById('tab-representante').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('tab-porteria').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('tab-direccion').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      document.getElementById('tab-representante').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
 
       document.getElementById(`view-${view}`).classList.remove('hidden');
-      document.getElementById(`tab-${view}`).className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition';
+      document.getElementById(`tab-${view}`).className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950 transition';
     }
 
     function renderAll() {
@@ -281,25 +291,28 @@
 
     function renderPorteria(filter = '') {
       const grid = document.getElementById('porteria-students-grid');
-      const filtered = students.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.grade.toLowerCase().includes(filter.toLowerCase()));
+      const filtered = students.filter(s => s.code.includes(filter) || s.name.toLowerCase().includes(filter.toLowerCase()) || s.grade.toLowerCase().includes(filter.toLowerCase()));
 
       grid.innerHTML = filtered.map(s => `
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between hover:border-cyan-400 transition shadow-sm">
-          <div class="flex items-center gap-3 cursor-pointer" onclick="openStudentModal('${s.id}')">
-            <img src="${s.photo}" class="w-14 h-14 rounded-xl object-cover border border-slate-300" />
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col justify-between hover:border-cyan-400 transition shadow-sm">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="openStudentModal('${s.code}')">
+            <img src="${s.photo}" class="w-12 h-12 rounded-xl object-cover border border-slate-300" />
             <div class="flex-1 min-w-0">
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} mb-1">
-                ${s.status === 'inside' ? '🟢 En Plantel' : '🟠 Fuera'}
-              </span>
-              <h4 class="font-display font-bold text-sm text-slate-900 truncate">${s.name}</h4>
-              <p class="text-xs text-slate-500">${s.grade}</p>
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="px-1.5 py-0.5 bg-cyan-100 text-cyan-800 font-mono font-bold text-[10px] rounded">PIN: ${s.code}</span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                  ${s.status === 'inside' ? '🟢 En Plantel' : '🟠 Fuera'}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">${s.name}</h4>
+              <p class="text-[11px] text-slate-500">${s.grade}</p>
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center gap-2">
-            <button onclick="toggleStatusAndNotify('${s.id}')" class="flex-1 py-2 rounded-xl text-xs font-bold ${s.status === 'inside' ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} transition">
+          <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center gap-2">
+            <button onclick="toggleStatusAndNotify('${s.code}')" class="flex-1 py-2 rounded-xl text-xs font-bold ${s.status === 'inside' ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} transition shadow-sm">
               ${s.status === 'inside' ? 'Marcar Salida' : 'Marcar Entrada'}
             </button>
-            <button onclick="openStudentModal('${s.id}')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+            <button onclick="openStudentModal('${s.code}')" class="px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
               Ficha
             </button>
           </div>
@@ -312,14 +325,14 @@
       renderPorteria(query);
     }
 
-    function toggleStatusAndNotify(id) {
+    function toggleStatusAndNotify(code) {
       students = students.map(s => {
-        if (s.id === id) {
+        if (s.code === code) {
           const newStatus = s.status === 'inside' ? 'outside' : 'inside';
           const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           
           const actionText = newStatus === 'inside' ? 'ha INGRESADO al colegio' : 'ha SALIDO del colegio';
-          const msg = encodeURIComponent(`Hola ${s.momName}, le informamos desde Zetta School que su representado/a ${s.name} ${actionText} a las ${now}.`);
+          const msg = encodeURIComponent(`Hola ${s.momName}, le informamos desde Zetta School que su representado/a ${s.name} (PIN: ${s.code}) ${actionText} a las ${now}.`);
           window.open(`https://wa.me/${s.momPhone}?text=${msg}`, '_blank');
 
           return { ...s, status: newStatus, lastTime: now };
@@ -341,29 +354,25 @@
       const tbody = document.getElementById('admin-students-table');
       tbody.innerHTML = students.map(s => `
         <tr class="border-b border-slate-100 hover:bg-slate-50">
-          <td class="py-3 px-4 flex items-center gap-3">
-            <img src="${s.photo}" class="w-10 h-10 rounded-lg object-cover" />
+          <td class="py-2.5 px-3 flex items-center gap-2.5">
+            <img src="${s.photo}" class="w-8 h-8 rounded-lg object-cover" />
             <div>
-              <p class="font-bold text-slate-900">${s.name}</p>
-              <span class="text-[10px] text-slate-400">ID: ${s.id}</span>
+              <p class="font-bold text-slate-900 text-xs">${s.name}</p>
+              <span class="px-1.5 py-0.5 bg-cyan-100 text-cyan-800 font-mono font-bold text-[9px] rounded">PIN: ${s.code}</span>
             </div>
           </td>
-          <td class="py-3 px-4 text-slate-600">${s.grade}</td>
-          <td class="py-3 px-4">
-            <p class="font-medium text-slate-800">${s.momName}</p>
-            <a href="https://wa.me/${s.momPhone}" target="_blank" class="text-[11px] text-emerald-600 hover:underline">💬 ${s.momPhone}</a>
+          <td class="py-2.5 px-3 text-slate-600 text-xs">${s.grade}</td>
+          <td class="py-2.5 px-3">
+            <p class="font-medium text-slate-800 text-xs">${s.momName}</p>
+            <a href="https://wa.me/${s.momPhone}" target="_blank" class="text-[10px] text-emerald-600 hover:underline">💬 Chat Mamá</a>
           </td>
-          <td class="py-3 px-4">
-            <p class="font-medium text-slate-800">${s.teacherName}</p>
-            <a href="https://wa.me/${s.teacherPhone}" target="_blank" class="text-[11px] text-cyan-600 hover:underline">💬 ${s.teacherPhone}</a>
-          </td>
-          <td class="py-3 px-4">
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-              ${s.status === 'inside' ? 'En el Plantel' : 'Fuera'}
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${s.status === 'inside' ? 'En Plantel' : 'Fuera'}
             </span>
           </td>
-          <td class="py-3 px-4 text-right">
-            <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100">Eliminar</button>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="deleteStudent('${s.code}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-semibold hover:bg-rose-100">Eliminar</button>
           </td>
         </tr>
       `).join('');
@@ -374,76 +383,72 @@
       const s = students[0];
 
       container.innerHTML = `
-        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4">
-          <img src="${s.photo}" class="w-16 h-16 rounded-xl object-cover" />
-          <div>
-            <h4 class="font-display font-bold text-base text-slate-900">${s.name}</h4>
-            <p class="text-xs text-slate-500">${s.grade} • Mamá: ${s.momName}</p>
-            <p class="text-xs font-bold text-emerald-600 mt-1">Estado: ${s.status === 'inside' ? 'En el colegio (' + s.lastTime + ')' : 'Fuera del colegio'}</p>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 mb-3">
+          <img src="${s.photo}" class="w-14 h-14 rounded-xl object-cover" />
+          <div class="text-left">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="px-1.5 py-0.5 bg-cyan-100 text-cyan-800 font-mono font-bold text-[9px] rounded">PIN: ${s.code}</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-slate-900">${s.name}</h4>
+            <p class="text-[11px] text-slate-500">${s.grade} • Mamá: ${s.momName}</p>
+            <p class="text-[11px] font-bold text-emerald-600 mt-0.5">Estado: ${s.status === 'inside' ? 'En el colegio (' + s.lastTime + ')' : 'Fuera'}</p>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <a href="https://wa.me/${s.momPhone}?text=Hola%20${s.momName},%20le%20escribo%20desde%20Zetta%20School." target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center transition">💬 Chatear con Mamá</a>
-          <a href="https://wa.me/${s.teacherPhone}?text=Hola%20profesora,%20le%20escribo%20sobre%20mi%20representado%20${s.name}" target="_blank" class="py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs text-center transition">💬 Chatear con Profesora</a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://wa.me/${s.momPhone}?text=Hola%20${s.momName},%20le%20escribo%20desde%20Zetta%20School." target="_blank" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] text-center transition">💬 WhatsApp Mamá</a>
+          <a href="https://wa.me/${s.teacherPhone}?text=Hola%20profesora,%20le%20escribo%20sobre%20mi%20representado%20${s.name}" target="_blank" class="py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-[11px] text-center transition">💬 WhatsApp Profe</a>
         </div>
       `;
     }
 
-    function openStudentModal(id) {
-      const s = students.find(item => item.id === id);
+    function openStudentModal(code) {
+      const s = students.find(item => item.code === code);
       if (!s) return;
 
       const modal = document.getElementById('student-modal');
       const content = document.getElementById('modal-content-area');
 
       content.innerHTML = `
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-          <h3 class="font-display font-bold text-lg text-[#0B1221]">Ficha de Control Escolar</h3>
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200 mb-3">
+          <h3 class="font-display font-bold text-base text-[#0B1221]">Ficha de Control Escolar</h3>
           <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div class="text-center mb-5">
-          <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-cyan-400 shadow-md mb-3" />
-          <h4 class="font-display font-bold text-xl text-slate-900">${s.name}</h4>
-          <p class="text-xs text-slate-500">${s.grade} • ID: ${s.id}</p>
-          <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+        <div class="text-center mb-4">
+          <img src="${s.photo}" class="w-20 h-20 rounded-2xl object-cover mx-auto border-2 border-cyan-400 shadow-md mb-2" />
+          <span class="inline-block px-2.5 py-1 bg-cyan-100 text-cyan-800 font-mono font-bold text-xs rounded-lg mb-1">PIN de Acceso: ${s.code}</span>
+          <h4 class="font-display font-bold text-lg text-slate-900">${s.name}</h4>
+          <p class="text-[11px] text-slate-500">${s.grade}</p>
+          <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'inside' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
             ${s.status === 'inside' ? '🟢 Actualmente en el Plantel' : '🟠 Fuera del Plantel'}
           </span>
         </div>
 
-        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs mb-5">
+        <div class="space-y-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs mb-4">
           <div class="flex items-center justify-between">
             <div>
-              <p class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Madre / Representante:</p>
+              <p class="font-bold text-slate-700 text-[10px] uppercase">Mamá / Representante:</p>
               <p class="text-slate-600 font-semibold">${s.momName}</p>
             </div>
-            <a href="https://wa.me/${s.momPhone}?text=Hola%20${s.momName},%20le%20escribo%20desde%20Zetta%20School%20sobre%20${s.name}." target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1">
-              <span>💬 WhatsApp Mamá</span>
-            </a>
+            <a href="https://wa.me/${s.momPhone}?text=Hola%20${s.momName},%20le%20escribo%20desde%20Zetta%20School%20sobre%20${s.name}." target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px]">💬 WhatsApp</a>
           </div>
-
           <hr class="border-slate-200" />
-
           <div class="flex items-center justify-between">
             <div>
-              <p class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Profesora Guía:</p>
+              <p class="font-bold text-slate-700 text-[10px] uppercase">Profesora Guía:</p>
               <p class="text-slate-600 font-semibold">${s.teacherName}</p>
             </div>
-            <a href="https://wa.me/${s.teacherPhone}?text=Hola%20profesora,%20le%20escribo%20sobre%20el%20estudiante%20${s.name}." target="_blank" class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center gap-1">
-              <span>💬 WhatsApp Profe</span>
-            </a>
+            <a href="https://wa.me/${s.teacherPhone}?text=Hola%20profesora,%20le%20escribo%20sobre%20${s.name}." target="_blank" class="px-2.5 py-1.5 rounded-xl bg-cyan-600 text-white font-bold text-[11px]">💬 WhatsApp</a>
           </div>
         </div>
 
-        <div class="flex gap-3">
-          <button onclick="toggleStatusAndNotify('${s.id}'); closeStudentModal();" class="flex-1 py-3 rounded-xl ${s.status === 'inside' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-bold text-xs">
-            ${s.status === 'inside' ? 'Marcar SALIDA y Avisar Mamá' : 'Marcar ENTRADA y Avisar Mamá'}
-          </button>
-        </div>
+        <button onclick="toggleStatusAndNotify('${s.code}'); closeStudentModal();" class="w-full py-3 rounded-xl ${s.status === 'inside' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-bold text-xs shadow-md">
+          ${s.status === 'inside' ? 'Marcar SALIDA y Avisar Mamá' : 'Marcar ENTRADA y Avisar Mamá'}
+        </button>
       `;
 
-      modal.classList.remove('hidden');
       modal.classList.add('flex');
+      modal.classList.remove('hidden');
       lucide.createIcons();
     }
 
@@ -453,8 +458,8 @@
     }
 
     function openAddStudentModal() {
-      document.getElementById('add-student-modal').classList.remove('hidden');
       document.getElementById('add-student-modal').classList.add('flex');
+      document.getElementById('add-student-modal').classList.remove('hidden');
     }
 
     function closeAddStudentModal() {
@@ -466,22 +471,22 @@
       e.preventDefault();
       const fileInput = document.getElementById('new-photo-file');
       const file = fileInput.files[0];
+      const codeVal = document.getElementById('new-code').value.trim();
 
       if (file) {
         const reader = new FileReader();
         reader.onload = function(uploadEvent) {
-          const base64Image = uploadEvent.target.result;
-          saveNewStudentData(base64Image);
+          saveNewStudentData(codeVal, uploadEvent.target.result);
         };
         reader.readAsDataURL(file);
       } else {
-        saveNewStudentData('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400');
+        saveNewStudentData(codeVal, 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400');
       }
     }
 
-    function saveNewStudentData(photoUrl) {
+    function saveNewStudentData(codeVal, photoUrl) {
       const newS = {
-        id: 'EST-00' + (students.length + 1),
+        code: codeVal,
         name: document.getElementById('new-name').value,
         grade: document.getElementById('new-grade').value,
         photo: photoUrl,
@@ -499,10 +504,12 @@
       document.querySelector('#add-student-modal form').reset();
     }
 
-    function deleteStudent(id) {
-      students = students.filter(s => s.id !== id);
+    function deleteStudent(code) {
+      students = students.filter(s => s.code !== code);
       saveData();
     }
+
+    renderAll();
   </script>
 </body>
 </html>
